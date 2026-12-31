@@ -1,0 +1,813 @@
+<!ddoctypeoctyddoctypeoctypepe html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2027, Gauri</title>
+    <meta
+      name="description"
+      content="A small mystery Happy New Year 2027 note for Gauri."
+    />
+    <meta property="og:title" content="Happy New Year 2027, Gauri" />
+    <meta
+      property="og:description"
+      content="A small mystery Happy New Year 2027 note for Gauri."
+    />
+    <meta property="og:type" concontenttent="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg-top: #131c31;
+        --bg-bottom: #090d16;
+        --glass-bg: rgba(16, 24, 42, 0.62);
+        --card-bg: rgba(255, 255, 255, 0.042);
+        --card-hover: rgba(255, 255, 255, 0.072);
+        --card-open: rgba(251, 191, 36, 0.06);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-gold: rgba(251, 191, 36, 0.42);
+        --text: #f8fafc;
+        --text-soft: #e2e8f0;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --gold-light: #fef3c7;
+        --gold-soft: #fde68a;
+        --gold: #fbbf24;
+        --gold-deep: #d97706;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--bg-bottom);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 14px;
+        background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-bottom) 82%);
+        color: var(--text);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      canvas#sparkles {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+      }
+
+      .shell {
+        background: var(--glass-bg);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        padding: 34px 18px 30px;
+        text-align: center;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 28px 70px rgba(0, 0, 0, 0.56);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        margin-bottom: 16px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.12);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        color: var(--gold-soft);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      h1 {
+        font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        margin-bottom: 12px;
+        text-wrap: balance;
+      }
+
+      .subtitle {
+        max-width: 44ch;
+        margin: 0 auto;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      /* Step 1 button */
+      .open-area {
+        margin-top: 28px;
+      }
+
+      .gold-btn {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 13px 30px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+        color: #090d16;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.005em;
+        white-space: nowrap;
+        box-shadow:
+          0 10px 28px rgba(251, 191, 36, 0.28),
+          0 0 36px rgba(251, 191, 36, 0.14);
+        transition:
+          transform 0.24s cubic-bezier(0.22, 1.32, 0.36, 1),
+          box-shadow 0.22s ease;
+      }
+
+      .gold-btn:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 14px 34px rgba(251, 191, 36, 0.38),
+          0 0 46px rgba(251, 191, 36, 0.22);
+      }
+
+      .gold-btn:active {
+        transform: translateY(0);
+      }
+
+      .gold-btn:focus-visible,
+      .card-trigger:focus-visible,
+      .text-btn:focus-visible {
+        outline: 2px solid var(--gold-soft);
+        outline-offset: 3px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Step 2 cards area */
+      .reveal-section {
+        display: none;
+        margin-top: 24px;
+        text-align: left;
+      }
+
+      .reveal-section.show {
+        display: block;
+        animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .progress-block {
+        margin-bottom: 16px;
+      }
+
+      .progress-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .progress-counter {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gold-soft);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-btn {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 2px 4px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(251, 191, 36, 0.36);
+        cursor: pointer;
+        white-space: nowrap;
+        border-radius: 4px;
+      }
+
+      .text-btn:hover {
+        color: var(--gold-soft);
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .cards-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .note-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .note-card:hover {
+        background: var(--card-hover);
+        border-color: rgba(251, 191, 36, 0.32);
+      }
+
+      .note-card.expanded {
+        background: var(--card-open);
+        border-color: var(--border-gold);
+      }
+
+      .card-trigger {
+        appearance: none;
+        background: none;
+        border: none;
+        width: 100%;
+        min-height: 58px;
+        padding: 15px 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+        color: inherit;
+        border-radius: 16px;
+      }
+
+      .card-title {
+        flex: 1;
+        min-width: 0;
+        font-size: clamp(0.84rem, 3.35vw, 1.02rem);
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-label {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--gold);
+        background: rgba(251, 191, 36, 0.12);
+        padding: 4px 9px;
+        border-radius: 999px;
+        line-height: 1.2;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .note-card.opened .card-label {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+
+      /* Smooth grid-row expand */
+      .card-collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.24s ease;
+      }
+
+      .note-card.expanded .card-collapse {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .card-collapse-inner {
+        overflow: hidden;
+      }
+
+      .card-body {
+        padding: 0 13px 16px;
+      }
+
+      .card-copy {
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14.5px;
+        line-height: 1.72;
+        color: var(--text-soft);
+      }
+
+      .unlock-hint {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+
+      /* Step 3 golden-bordered final box */
+      .final-box {
+        display: none;
+        margin-top: 20px;
+        padding: 22px 18px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(251, 191, 36, 0.55);
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.14) 0%, transparent 72%),
+          rgba(19, 28, 49, 0.76);
+        box-shadow:
+          0 0 28px rgba(251, 191, 36, 0.12),
+          inset 0 1px 0 rgba(254, 243, 199, 0.14);
+        text-align: center;
+      }
+
+      .final-box.show {
+        display: block;
+        animation: rise 0.5s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+      }
+
+      .final-heading {
+        font-size: clamp(1.15rem, 4.2vw, 1.35rem);
+        font-weight: 700;
+        color: var(--gold-soft);
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+
+      .final-copy {
+        font-size: 14.75px;
+        line-height: 1.72;
+        color: var(--text);
+        max-width: 42ch;
+        margin: 0 auto;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (min-width: 600px) {
+        body {
+          padding: 36px 24px;
+        }
+
+        .shell {
+          padding: 44px 36px 36px;
+        }
+
+        .card-trigger {
+          padding: 17px 18px;
+        }
+
+        .card-body {
+          padding: 0 18px 18px;
+        }
+
+        .card-copy {
+          font-size: 15px;
+        }
+
+        .final-box {
+          padding: 26px 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sparkles" aria-hidden="true"></canvas>
+
+    <main class="page">
+      <section class="shell" aria-labelledby="main-title">
+        <span class="badge">FOR GAURI &bull; 2027</span>
+        <h1 id="main-title">Happy New Year, Gauri! &#10024;</h1>
+        <p class="subtitle">
+          Ek chhota sa mystery note&mdash;button tap kar ani 3 cards open kelyavar last madhe ek special wish unlock hoil.
+        </p>
+
+        <!-- Step 1 -->
+        <div class="open-area" id="openArea">
+          <button type="button" class="gold-btn" id="openBtn">
+            Tap karun open kar
+          </button>
+        </div>
+
+        <!-- Step 2 & 3 -->
+        <div class="reveal-section" id="revealSection">
+          <div class="progress-block">
+            <div class="progress-row">
+              <span class="progress-counter" id="progressCounter">0 / 3 Cards Unlocked</span>
+              <button type="button" class="text-btn" id="resetBtn">Close note</button>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="3"
+              aria-valuenow="0"
+              id="progressBar"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="cards-stack" id="cardsStack">
+            <article class="note-card" data-card="1">
+              <button
+                type="button"
+                class="card-trigger"
+                aria-expanded="false"
+                aria-controls="panel-1"
+                id="trigger-1"
+              >
+                <h2 class="card-title">1. Secret to Fixing Any Bad Mood &#127836;</h2>
+                <span class="card-label">Tap kar</span>
+              </button>
+              <div class="card-collapse" id="panel-1" role="region" aria-labelledby="trigger-1">
+                <div class="card-collapse-inner">
+                  <div class="card-body">
+                    <p class="card-copy">
+                      Hectic college lectures, submissions, kinva kontha hi bad mood aso&mdash;ekach khara secret solution ahe: garama-garam Manchurian aani mast Schezwan noodles. Foodie mode always on, tension off.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="note-card" data-card="2">
+              <button
+                type="button"
+                class="card-trigger"
+                aria-expanded="false"
+                aria-controls="panel-2"
+                id="trigger-2"
+              >
+                <h2 class="card-title">2. Tough Days Madhe Sobat Rahilis</h2>
+                <span class="card-label">Tap kar</span>
+              </button>
+              <div class="card-collapse" id="panel-2" role="region" aria-labelledby="trigger-2">
+                <div class="card-collapse-inner">
+                  <div class="card-body">
+                    <p class="card-copy">
+                      Mazya low phase madhe tu ek changli friend mhanun jashi shantpane aikun ghetlas aani sobat rahilis, tya sathi manapasun thank you. Ashi genuine aani steady friendship milna khup rare ahe&mdash;me he khup appreciate karto.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="note-card" data-card="3">
+              <button
+                type="button"
+                class="card-trigger"
+                aria-expanded="false"
+                aria-controls="panel-3"
+                id="trigger-3"
+              >
+                <h2 class="card-title">3. One Thing You Should Never Forget</h2>
+                <span class="card-label">Tap kar</span>
+              </button>
+              <div class="card-collapse" id="panel-3" role="region" aria-labelledby="trigger-3">
+                <div class="card-collapse-inner">
+                  <div class="card-body">
+                    <p class="card-copy">
+                      Kadhi pan swatavar doubt gheu nakos kinva small feel karu nakos. Tu genuine, smart, aani khup capable ahes&mdash;jashi ahes tashi ch khup special ahes. Swatachi worth kadhi visru nakos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="unlock-hint" id="unlockHint">
+            Sagle 3 cards open kar to unlock the final wish.
+          </p>
+
+          <!-- Step 3 -->
+          <div class="final-box" id="finalBox" aria-live="polite">
+            <h2 class="final-heading">Happy New Year 2027, Gauri! &#127775;</h2>
+            <p class="final-copy">
+              Konti hi expectation nahi, konta hi pressure nahi&mdash;fakt 2027 madhe tula khup peace, confidence, happiness, ani sagla best milo hich manapasun wish! &#10024;
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var openArea = document.getElementById('openArea');
+        var openBtn = document.getElementById('openBtn');
+        var revealSection = document.getElementById('revealSection');
+        var progressCounter = document.getElementById('progressCounter');
+        var progressBar = document.getElementById('progressBar');
+        var progressFill = document.getElementById('progressFill');
+        var resetBtn = document.getElementById('resetBtn');
+        var unlockHint = document.getElementById('unlockHint');
+        var finalBox = document.getElementById('finalBox');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.note-card'));
+        var total = cards.length;
+        var openedMap = {};
+        var hasCelebrated = false;
+
+        function updateProgress() {
+          var count = Object.keys(openedMap).length;
+          progressCounter.textContent = count + ' / ' + total + ' Cards Unlocked';
+          progressBar.setAttribute('aria-valuenow', String(count));
+          progressFill.style.width = (count / total) * 100 + '%';
+
+          if (count === total) {
+            unlockHint.classList.add('hidden');
+            finalBox.classList.add('show');
+            if (!hasCelebrated) {
+              hasCelebrated = true;
+              window.setTimeout(function () {
+                spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.25, 1.1);
+              }, 120);
+              window.setTimeout(function () {
+                spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.22, 1.15);
+              }, 380);
+            }
+          }
+        }
+
+        openBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var rect = openBtn.getBoundingClientRect();
+          openArea.classList.add('hidden');
+          revealSection.classList.add('show');
+          spawnBurst(rect.left + rect.width / 2, rect.top, 0.95);
+        });
+
+        cards.forEach(function (card) {
+          var id = card.getAttribute('data-card');
+          var trigger = card.querySelector('.card-trigger');
+          var label = card.querySelector('.card-label');
+
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isExpanded = card.classList.contains('expanded');
+            var rect = trigger.getBoundingClientRect();
+
+            if (isExpanded) {
+              card.classList.remove('expanded');
+              trigger.setAttribute('aria-expanded', 'false');
+            } else {
+              card.classList.add('expanded');
+              card.classList.add('opened');
+              trigger.setAttribute('aria-expanded', 'true');
+              label.textContent = 'Opened';
+              openedMap[id] = true;
+              spawnBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 0.6);
+              updateProgress();
+            }
+          });
+        });
+
+        resetBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openedMap = {};
+          hasCelebrated = false;
+
+          cards.forEach(function (card) {
+            var trigger = card.querySelector('.card-trigger');
+            var label = card.querySelector('.card-label');
+            card.classList.remove('expanded', 'opened');
+            trigger.setAttribute('aria-expanded', 'false');
+            label.textContent = 'Tap kar';
+          });
+
+          progressCounter.textContent = '0 / ' + total + ' Cards Unlocked';
+          progressBar.setAttribute('aria-valuenow', '0');
+          progressFill.style.width = '0%';
+          unlockHint.classList.remove('hidden');
+          finalBox.classList.remove('show');
+          revealSection.classList.remove('show');
+          openArea.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', function (e) {
+          if (e.target && e.target.closest('button, .note-card')) return;
+          spawnBurst(e.clientX, e.clientY, 0.65);
+        });
+
+        /* Full-screen golden sparkles canvas */
+        var canvas = document.getElementById('sparkles');
+        var ctx = canvas.getContext('2d');
+        var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var reducedMotion = motionQuery.matches;
+
+        var width = window.innerWidth;
+        var height = window.innerHeight;
+        var particles = [];
+        var sparks = [];
+        var rafId = 0;
+        var tick = 0;
+
+        function seed() {
+          particles = [];
+          var count = width < 640 ? 34 : 58;
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 1.65 + 0.45,
+              vy: Math.random() * 0.32 + 0.09,
+              vx: (Math.random() - 0.5) * 0.14,
+              a: Math.random() * 0.55 + 0.18,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seed();
+          if (reducedMotion) drawStatic();
+        }
+
+        function spawnBurst(cx, cy, intensity) {
+          if (reducedMotion) return;
+          var scale = intensity || 1;
+          var count = Math.round(16 * scale);
+          var hues = ['251, 191, 36', '254, 243, 199', '217, 119, 6'];
+          for (var i = 0; i < count; i++) {
+            var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+            var speed = (0.55 + Math.random() * 1.8) * Math.min(scale, 1.3);
+            sparks.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.3,
+              r: Math.random() * 1.8 + 0.65,
+              life: 0,
+              maxLife: 50 + Math.random() * 40,
+              rgb: hues[Math.floor(Math.random() * hues.length)]
+            });
+          }
+        }
+
+        function drawStatic() {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(251, 191, 36, ' + (p.a * 0.72) + ')';
+            ctx.fill();
+          }
+        }
+
+        function draw() {
+          tick += 1;
+          ctx.clearRect(0, 0, width, height);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.y -= p.vy;
+            p.x += p.vx + Math.sin(tick * 0.008 + p.phase) * 0.08;
+            if (p.y < -8) {
+              p.y = height + 8;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -8) p.x = width + 8;
+            if (p.x > width + 8) p.x = -8;
+
+            var alpha = p.a * (0.76 + Math.sin(tick * 0.018 + p.phase) * 0.24);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(251, 191, 36, ' + (alpha * 0.14) + ')';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(253, 230, 138, ' + alpha + ')';
+            ctx.fill();
+          }
+
+          for (var k = sparks.length - 1; k >= 0; k--) {
+            var sp = sparks[k];
+            sp.life += 1;
+            if (sp.life >= sp.maxLife) {
+              sparks.splice(k, 1);
+              continue;
+            }
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vx *= 0.985;
+            sp.vy = sp.vy * 0.985 + 0.016;
+            var progress = sp.life / sp.maxLife;
+            var spAlpha = (1 - progress) * (1 - progress) * 0.9;
+
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r * (1.85 - progress * 0.6), 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + sp.rgb + ', ' + (spAlpha * 0.2) + ')';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r * (1 - progress * 0.35), 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + sp.rgb + ', ' + spAlpha + ')';
+            ctx.fill();
+          }
+
+          rafId = window.requestAnimationFrame(draw);
+        }
+
+        function handleMotionChange(event) {
+          reducedMotion = event.matches;
+          window.cancelAnimationFrame(rafId);
+          if (reducedMotion) {
+            sparks = [];
+            drawStatic();
+          } else {
+            rafId = window.requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        if (motionQuery.addEventListener) {
+          motionQuery.addEventListener('change', handleMotionChange);
+        }
+
+        if (reducedMotion) {
+          drawStatic();
+        } else {
+          rafId = window.requestAnimationFrame(draw);
+        }
+      })();
+    </script>
+  </body>
+</html>
